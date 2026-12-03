@@ -1,0 +1,12 @@
+# Local development only. Copy to .dev.vars (never commit it).
+# Real values are stored as Cloudflare secrets, never in this repository or the APK.
+FIREBASE_PROJECT_ID=balkan-cami
+FIREBASE_CLIENT_EMAIL=balkan-cami-notifications@balkan-cami.iam.gserviceaccount.com
+FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+META_APP_ID=
+META_APP_SECRET=
+META_PAGE_ID=
+META_PAGE_ACCESS_TOKEN=
+META_VERIFY_TOKEN=
+META_GRAPH_API_VERSION=v27.0
+FACEBOOK_NOTIFICATIONS_ENABLED=false

@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "balkan-cami-notifications",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // Existing dashboard variables and secrets must survive a deployment.
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  },
+  // Every five minutes is enough for push latency and stays inside the free plan allowance.
+  // The same handler retries failed FCM deliveries and runs retention maintenance.
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "balkan-cami-db",
+      "database_id": "68103ca1-11e5-4d38-b655-a4178dad74f2"
+    }
+  ],
+  "vars": {
+    // Public, non-secret values only. Secrets live in Cloudflare dashboard / .dev.vars.
+    "FACEBOOK_NOTIFICATIONS_ENABLED": "false",
+    "META_GRAPH_API_VERSION": "v27.0"
+  }
+}

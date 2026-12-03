@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Balkan Cami corporate palette -->
+    <color name="emerald_900">#031F19</color>
+    <color name="emerald_850">#052D25</color>
+    <color name="emerald_800">#103E34</color>
+    <color name="emerald_700">#153F35</color>
+    <color name="gold_500">#D4AF37</color>
+    <color name="gold_300">#F5D98A</color>
+    <color name="gold_700">#A68132</color>
+    <color name="text_primary">#F7F4E8</color>
+    <color name="text_secondary">#B9CDBF</color>
+    <color name="text_muted">#829D91</color>
+    <color name="logo_cream">#F7F1E1</color>
+    <color name="transparent">#00000000</color>
+</resources>

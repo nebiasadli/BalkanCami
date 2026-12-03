@@ -1,0 +1,30 @@
+# -*- coding: utf-8 -*-
+"""Turkish (default), English, Bulgarian, French, Dutch, Arabic strings - part 4."""
+
+STRINGS = [
+    ("about_contact_person", "İletişim kişisi", "Contact person", "Лице за контакт", "Personne de contact", "Contactpersoon", "الشخص المسؤول"),
+    ("donation_title", "Camiye Destek Ol", "Support the Mosque", "Подкрепете джамията", "Soutenir la mosquée", "Steun de moskee", "ادعم المسجد"),
+    ("donation_subtitle", "Maddi Destek", "Financial Support", "Финансова подкрепа", "Soutien financier", "Financiële steun", "دعم مالي"),
+    ("donation_support_title", "Camiye Destek Ol", "Support the Mosque", "Подкрепете джамията", "Soutenir la mosquée", "Steun de moskee", "ادعم المسجد"),
+    ("donation_support_body", "Gönüllü banka havalesi ile destek olun", "Support with a voluntary bank transfer", "Подкрепете с доброволен банков превод", "Soutenez par virement bancaire volontaire", "Steun met een vrijwillige bankoverschrijving", "ادعم بتحويل بنكي تطوعي"),
+    ("donation_intro", "Camiye ve hayır çalışmalarımıza gönüllü olarak destek olmak için aşağıdaki banka hesap bilgilerini kullanabilirsiniz.", "To support the mosque and its charity work voluntarily, you can use the bank details below.", "За да подкрепите доброволно джамията и благотворителната ѝ дейност, използвайте данните по-долу.", "Pour soutenir bénévolement la mosquée et ses actions caritatives, utilisez les coordonnées bancaires ci-dessous.", "Om de moskee en haar liefdadigheidswerk vrijwillig te steunen, kunt u de onderstaande bankgegevens gebruiken.", "لدعم المسجد وأعماله الخيرية تطوعيًا، يمكنك استخدام بيانات الحساب البنكي أدناه."),
+    ("donation_account_holder", "Hesap Sahibi", "Account Holder", "Титуляр на сметката", "Titulaire du compte", "Rekeninghouder", "صاحب الحساب"),
+    ("donation_account_type", "Hesap Türü", "Account Type", "Вид сметка", "Type de compte", "Rekeningtype", "نوع الحساب"),
+    ("donation_iban", "IBAN", "IBAN", "IBAN", "IBAN", "IBAN", "IBAN"),
+    ("donation_bic", "BIC/SWIFT", "BIC/SWIFT", "BIC/SWIFT", "BIC/SWIFT", "BIC/SWIFT", "BIC/SWIFT"),
+    ("donation_bank", "Banka", "Bank", "Банка", "Banque", "Bank", "البنك"),
+    ("donation_copy", "Kopyala", "Copy", "Копирай", "Copier", "Kopiëren", "نسخ"),
+    ("donation_copy_all", "Tümünü kopyala", "Copy all", "Копирай всичко", "Tout copier", "Alles kopiëren", "نسخ الكل"),
+    ("donation_share", "Paylaş", "Share", "Сподели", "Partager", "Delen", "مشاركة"),
+    ("donation_share_header", "Balkan Cami — Maddi Destek", "Balkan Cami — Financial Support", "Balkan Cami — Финансова подкрепа", "Balkan Cami — Soutien financier", "Balkan Cami — Financiële steun", "Balkan Cami — دعم مالي"),
+    ("donation_copied", "Hesap sahibi kopyalandı", "Account holder copied", "Титулярът е копиран", "Titulaire copié", "Rekeninghouder gekopieerd", "تم نسخ صاحب الحساب"),
+    ("donation_copied_iban", "IBAN kopyalandı", "IBAN copied", "IBAN е копиран", "IBAN copié", "IBAN gekopieerd", "تم نسخ IBAN"),
+    ("donation_copied_bic", "BIC/SWIFT kopyalandı", "BIC/SWIFT copied", "BIC/SWIFT е копиран", "BIC/SWIFT copié", "BIC/SWIFT gekopieerd", "تم نسخ BIC/SWIFT"),
+    ("donation_copied_all", "Hesap bilgileri kopyalandı", "Bank details copied", "Банковите данни са копирани", "Coordonnées bancaires copiées", "Bankgegevens gekopieerd", "تم نسخ البيانات البنكية"),
+    ("donation_note", "Banka bilgileri yalnızca havale içindir. Uygulama ödeme almaz ve hiçbir özelliği kısıtlamaz.", "The bank details are for transfers only. The app takes no payment and restricts no feature.", "Банковите данни са само за преводи. Приложението не приема плащания и не ограничава функции.", "Les coordonnées servent uniquement aux virements. L’application ne reçoit aucun paiement et ne limite aucune fonction.", "De bankgegevens zijn alleen voor overschrijvingen. De app ontvangt geen betaling en beperkt geen functie.", "بيانات البنك للتحويل فقط. لا يتلقى التطبيق أي دفع ولا يقيّد أي ميزة."),
+    ("notifications_bulk_title", "Tüm Vakitler", "All Times", "Всички времена", "Tous les horaires", "Alle tijden", "كل الأوقات"),
+    ("notifications_bulk_body", "Ortak ayarları seçin, tek dokunuşla uygulayın", "Choose shared settings and apply them at once", "Изберете общи настройки и ги приложете наведнъж", "Choisissez des réglages communs et appliquez-les d’un coup", "Kies gedeelde instellingen en pas ze in één keer toe", "اختر إعدادات مشتركة وطبّقها دفعة واحدة"),
+    ("notifications_bulk_enable", "Bildirimleri etkinleştir", "Enable notifications", "Включи известията", "Activer les notifications", "Meldingen inschakelen", "تفعيل الإشعارات"),
+    ("notifications_bulk_enable_body", "Seçili ayarlar tüm vakitlere uygulanır.", "The chosen settings are applied to every time.", "Избраните настройки се прилагат за всички времена.", "Les réglages choisis s’appliquent à tous les horaires.", "De gekozen instellingen gelden voor alle tijden.", "تُطبَّق الإعدادات المختارة على كل الأوقات."),
+    ("notifications_bulk_full_adhan_body", "Güneş vakti hariç, ezan vaktinde okunur.", "Plays at prayer time, except at sunrise.", "Пуска се при време за молитва, без изгрева.", "Diffusé à l’heure de la prière, sauf au lever du soleil.", "Speelt bij gebedstijd, behalve bij zonsopgang.", "يُشغَّل عند وقت الصلاة باستثناء الشروق."),
+]
