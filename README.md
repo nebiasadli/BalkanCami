@@ -192,6 +192,18 @@ Namaz vakti verileri [PrayerTime.info](https://prayertime.info/) tarafından [CC
 
 Üçüncü taraf bileşenlerin lisansları [THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md) dosyasında yer alır. Ezan kayıtlarının dağıtım hakları henüz doğrulanmadığından bu kayıtlar GitHub paketine dahil edilmemiştir. Bkz. [Ses kayıtlarının lisans durumu](docs/AUDIO_LICENSES.md).
 
+License
+
+""License" (https://img.shields.io/badge/License-Apache_2.0-blue.svg)" (https://opensource.org/licenses/Apache-2.0)
+
+Copyright © 2026 Nebi Asadli
+
+The original source code of Balkan Cami is licensed under the Apache License, Version 2.0.
+
+See "LICENSE" (LICENSE) and "NOTICE" (NOTICE) for details.
+
+Third-party assets and data are subject to their respective licenses.
+
 ## Geliştirici
 
 **Nebi Asadli** — Android uygulama geliştirme
