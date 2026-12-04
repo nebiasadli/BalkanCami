@@ -1,5 +1,3 @@
-> **v1.3.3:** [Hotfix raporu](HOTFIX_V7.2_REPORT.md) 124/124 birim testi ve başarılı Debug derlemesi bildirir. Bunlar bağımsız olarak yeniden doğrulanmadı; cihaz testi, release ve AAB derlemesi bu hazırlıkta yapılmadı. Aşağıdaki rapor v1.3.2 tarihsel sonuçlarını içerir.
-
 > **4 Aralık 2026 — Temizleme notu:** Aşağıdaki sonuçlar önceki kaynak teslimatının beyanıdır. Bu oturumda Gradle/npm bağımlılıkları indirilemedi; yeniden derleme/test başarısı doğrulanmadı. Güncel kapsam: [hazırlık raporu](PREPARATION_REPORT.md).
 
 # Test Raporu — Balkan Cami 1.3.2 (MASTER PATCH V7.1)
