@@ -1,10 +1,8 @@
 Balkan Cami
 Copyright 2026 Nebi Asadli
 
-This project is licensed under the Apache License, Version 2.0.
-
-Third-party libraries, prayer time data, audio recordings, logos and other external assets remain subject to their respective licenses and ownership rights.
-
-Prayer time data is provided by PrayerTime.info under the CC BY 4.0 license.
-
-Developer: Nebi Asadli
+Original source code is licensed under the Apache License, Version 2.0.
+Third-party components, data and assets remain subject to their respective terms.
+The license does not grant rights to the Balkan Cami name, logo or audio recordings.
+Prayer time data: PrayerTime.info (https://prayertime.info/), CC BY 4.0.
+See docs/THIRD_PARTY_LICENSES.md and docs/AUDIO_LICENSES.md.

@@ -1,39 +1,28 @@
-# GitHub — güvenli ilk yükleme
+# GitHub — mevcut deponun güncellenmesi
 
-GitHub paketini ayrı klasöre açın; LocalBuild paketini doğrudan yüklemeyin. Private repository önerilir. Mevcut kaynakta ezan kayıtlarının dağıtım izni doğrulanmadığından GitHub paketinde yoktur. Yerel derlemede nasıl geri ekleneceği [BUILD_SETUP.md](BUILD_SETUP.md) dosyasında anlatılır. Cami logosu ve diğer materyallerin haklarını da doğrulayın; özel depo hak ihlalini kendiliğinden ortadan kaldırmaz. Kaynak kod lisansı sizin açık tercihiniz olmadan eklenmedi.
+Bu paket v1.3.3 için hazırlanmıştır. Mevcut GitHub deposunun geçmişini koruyun. Yeni depo açmayın, `git init` veya force-push kullanmayın.
 
-1. https://github.com/new adresinde `BalkanCami` adlı **Private** depo oluşturun. README, license ve gitignore seçeneklerini boş bırakın.
-2. Git for Windows kurun (https://git-scm.com/download/win). GitHub hesabında 2FA etkinleştirin.
-3. GitHub ZIP'inin açıldığı proje kökünde PowerShell açın.
+1. Android Studio → Get from Version Control ile mevcut BalkanCami deponuzu klonlayın (veya mevcut temiz klonu kullanın).
+2. Git → Pull ile güncel değişiklikleri alın. Kaydedilmemiş değişiklikleri önceden yedekleyin.
+3. ZIP dosyasını ayrı klasöre açın. İçeriğini klonun köküne aktarın. Klondaki `.git` klasörünü silmeyin. GitHub üzerinde ayrıca değiştirdiğiniz README/LICENSE/NOTICE gibi dosyaları karşılaştırarak koruyun.
+4. Android Studio Commit ekranında değişiklikleri inceleyin. Beklenen hotfix kaynak değişiklikleri üç Kotlin dosyası, bir yeni test dosyası ve app/build.gradle.kts sürüm değişikliğidir. Belgeler ve lisans dosyaları da güncellenmiştir.
+
+PowerShell ile isteğe bağlı kontrol:
 
 ```powershell
-git init -b main
-git config user.name "Nebi Asadli"
-git config user.email "GITHUB_NOREPLY_ADRESINIZ"
-git add --dry-run .
-git add .
 git status --short
+git diff
+git add .
 py -3 tools/check_git_staged.py
 git diff --cached --name-only
+git commit -m "fix: notification and reminder sounds (v1.3.3)"
+git push
 ```
-Kontrol scripti olası bir sır bildirirse commit etmeyin. Yalnızca dosya adlarını ve risk türlerini gösterir; tüm gizli bilgi türlerini yakalama garantisi yoktur.
 
-```powershell
-git commit -m "Initial clean source - Balkan Cami v1.3.2"
-git remote add origin https://github.com/KULLANICI_ADINIZ/BalkanCami.git
-git remote -v
-git push -u origin main
-```
-Git Credential Manager üzerinden tarayıcıda giriş yapın. Tokenı URL içine koymayın. Önceden mevcut bir depo varsa yeni depo oluşturmak yerine geçmişi ve remote'u kontrol edin; force-push yapmayın.
+Kontrol aracı gizli bilgi bulursa commit etmeyin. Dosya adları ve yaygın desenler kontrol edilir; tüm sırların tespiti garanti değildir.
 
-## Yerelde kalması gerekenler
-- `app/google-services.json` (istemci yapılandırması; özel servis hesabı anahtarı değildir, ancak proje tercihiyle Git dışıdır).
-- İki ezan kaydı (haklar doğrulanana kadar), local.properties, keystore ve keystore.properties.
-- Gerçek `.dev.vars`, `.env`, servis hesabı JSON, Meta App Secret, Page Access Token, Verify Token, Cloudflare erişim anahtarı.
-- Üretim sırları Cloudflare Variables and Secrets bölümünde kalır. Firebase/Meta özel anahtarları CI'a gerekmez.
+## Yerelde tutulan dosyalar
 
-GitHub Actions için ileride istemci yapılandırması kullanılacaksa GitHub Secrets değerini doğrudan shell koduna eklemek yerine bir ortam değişkenine bağlayın. Bu paket otomatik dağıtım veya gizli anahtar gerektiren bir CI kurmaz. GitHub güvenlik kılavuzu: https://docs.github.com/en/actions/reference/security/secure-use
+Firebase istemci yapılandırması, gerçek servis hesabı JSON, `.env`, `.dev.vars`, imzalama anahtarları ve parolaları, yerel SDK dosyaları, derleme çıktıları ve dağıtım hakları doğrulanmamış ezan kayıtları depoya dahil değildir. [Yerel derleme](BUILD_SETUP.md).
 
-## Sonraki commitler
-`git status`, `git diff`, `git add .`, `py -3 tools/check_git_staged.py`, `git diff --cached --name-only`, `git commit`, `git push`.
-Bir sır daha önce gönderildiyse `.gitignore` yeterli değildir: önce anahtarı iptal edip yenileyin, sonra Git geçmişini güvenli biçimde temizleyin. GitHub hesabındaki Dependabot ve mevcut plana uygun güvenlik özelliklerini etkinleştirin.
+Kaynak kod Apache-2.0 lisansına tabidir; logo ve diğer üçüncü taraf varlıkların izinlerini herkese açık yayın öncesinde doğrulayın. Git geçmişinde daha önce paylaşılmış sırlar varsa anahtarları iptal edin ve geçmişi ayrıca temizleyin. `.gitignore` mevcut takip edilen dosyaları veya eski commitleri temizlemez.

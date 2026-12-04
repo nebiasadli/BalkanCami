@@ -1,13 +1,12 @@
-# Yerel derleme — Balkan Cami v1.3.2
+# Yerel derleme — Balkan Cami v1.3.3
 
 ## Gereksinimler
 - Android Studio, Gradle JDK 17, Android SDK Platform 36 ve uyumlu SDK Build Tools.
 - Gradle Wrapper 8.14.3 ve ilk bağımlılık indirmesi için internet bağlantısı.
 - Python 3 (isteğe bağlı ön kontrol) ve backend için Node.js 22.13+ veya 24 LTS / npm.
 
-## İki paket
-- **LocalBuild**: Önceki v1.3.1 arşivinden alınan, iki paket adı da doğrulanmış `app/google-services.json` ve orijinal iki ses kaydı bulunur. Sadece kendi bilgisayarınızda kullanın.
-- **GitHub**: Firebase istemci yapılandırması ve dağıtım hakkı doğrulanmamış iki ses yoktur. Klon sonrası bu üç dosyayı LocalBuild paketinden kendi bilgisayarınızda aynı yollara kopyalayın. Dosyalar `.gitignore` ile Git dışında kalır. Firebase yapılandırmasını Firebase Console'dan yeniden de indirebilirsiniz. Sahte yapılandırma veya sahte ses dosyası kullanılmaz.
+## Yerel kaynaklar
+GitHub paketinde Firebase istemci yapılandırması ve dağıtım hakkı doğrulanmamış iki ses yoktur. Firebase Console üzerinden her iki Android paketini içeren `google-services.json` dosyasını indirin; orijinal ses kayıtlarını kullanım hakkınız varsa yerel olarak ekleyin. Dosyalar `.gitignore` ile Git dışında kalır. Sahte yapılandırma veya sahte ses dosyası kullanılmaz.
 
 Yerel gerekli yollar:
 ```

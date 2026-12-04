@@ -5,8 +5,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.3.2-176B50" alt="Version 1.3.2">
+  <img src="https://img.shields.io/badge/Version-1.3.3-176B50" alt="Version 1.3.3">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="Apache 2.0"></a>
   <img src="https://img.shields.io/badge/Kotlin-2.2.21-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.2.21">
 </p>
 
@@ -91,7 +92,7 @@ Backend kurulumu için [sunucu dokümantasyonuna](balkan-cami-backend/README.md)
 
 `settings.gradle.kts` dosyasının bulunduğu proje dizinini Android Studio ile açın. Gradle JDK olarak 17'yi seçin.
 
-GitHub sürümünde yerel Firebase yapılandırması ve dağıtım hakkı henüz doğrulanmamış ezan kayıtları bulunmaz. Derlemeden önce kendi Firebase yapılandırmanızı ve kullanım hakkına sahip olduğunuz ses dosyalarını aşağıdaki konumlara ekleyin. LocalBuild paketinde bu kaynaklar mevcutsa yerel kullanım için ayrıca kopyalanabilir.
+GitHub sürümünde yerel Firebase yapılandırması ve dağıtım hakkı henüz doğrulanmamış ezan kayıtları bulunmaz. Derlemeden önce kendi Firebase yapılandırmanızı ve kullanım hakkına sahip olduğunuz ses dosyalarını aşağıdaki konumlara ekleyin. Orijinal kaynak arşivindeki sesleri yalnızca kullanım hakkınız varsa yerel olarak ekleyin; Firebase istemci dosyasını Firebase Console üzerinden alın.
 
 ```text
 app/google-services.json
@@ -163,7 +164,7 @@ Windows'ta aynı komutu `./gradlew` yerine `.\gradlew.bat` ile çalıştırabili
 
 | | |
 | --- | --- |
-| Sürüm | 1.3.2 (versionCode 7) |
+| Sürüm | 1.3.3 (versionCode 8) |
 | Application ID | `com.balkancami.app` |
 | Debug Application ID | `com.balkancami.app.debug` |
 | Minimum Android | Android 8.0 (API 26) |
@@ -182,7 +183,7 @@ Değişiklik geçmişi: [CHANGELOG](docs/CHANGELOG.md).
 - [Backend kurulumu](balkan-cami-backend/README.md)
 - [Test raporu](docs/TEST_REPORT.md), [geliştirme durumu](IMPLEMENTATION_STATUS.md) ve [yayın kontrol listesi](docs/RELEASE_CHECKLIST.md)
 
-Bu kaynak paketinin tam derleme ve fiziksel cihaz doğrulaması henüz tamamlanmamıştır. Alarm, sensör, widget ve push bildirimlerinin cihaz üzerindeki test durumu ilgili teknik belgelerde takip edilmektedir.
+v1.3.3 için kaynak teslimat raporu 124 birim testinin ve Debug derlemesinin başarılı olduğunu bildirir. GitHub paketinde bu testler yeniden çalıştırılmamıştır. Bildirim seslerinin gerçek cihazda, özellikle eski sürüm üzerine kurulumda doğrulanması gerekir. Bkz. [v1.3.3 düzeltme raporu](docs/HOTFIX_V7.2_REPORT.md).
 
 ## Gizlilik ve lisanslar
 
@@ -192,17 +193,9 @@ Namaz vakti verileri [PrayerTime.info](https://prayertime.info/) tarafından [CC
 
 Üçüncü taraf bileşenlerin lisansları [THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md) dosyasında yer alır. Ezan kayıtlarının dağıtım hakları henüz doğrulanmadığından bu kayıtlar GitHub paketine dahil edilmemiştir. Bkz. [Ses kayıtlarının lisans durumu](docs/AUDIO_LICENSES.md).
 
-License
+## Lisans
 
-""License" (https://img.shields.io/badge/License-Apache_2.0-blue.svg)" (https://opensource.org/licenses/Apache-2.0)
-
-Copyright © 2026 Nebi Asadli
-
-The original source code of Balkan Cami is licensed under the Apache License, Version 2.0.
-
-See "LICENSE" (LICENSE) and "NOTICE" (NOTICE) for details.
-
-Third-party assets and data are subject to their respective licenses.
+Projenin hakları geliştiriciye ait özgün kaynak kodu [Apache License 2.0](LICENSE) altında sunulur. Bkz. [NOTICE](NOTICE). Cami adı, logo, ses kayıtları ve üçüncü taraf verileri bu lisansla otomatik olarak lisanslanmaz.
 
 ## Geliştirici
 

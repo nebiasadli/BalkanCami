@@ -2,6 +2,16 @@
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme: SemVer.
 
+## [1.3.3]
+
+### Düzeltilen
+
+- Telefon bildirim sesi ve ön hatırlatma kanallarında sistem ses URI çözümlemesi güncellendi.
+- Eski bildirim kanalları için onarım mantığı ve altı birim testi eklendi.
+- Sürüm kodu 8 oldu.
+
+Kaynak teslimat raporuna göre 124 birim testi ve Debug APK derlemesi başarılı. Mevcut kanalların güncelleme sonrası davranışı ve sesin gerçek cihazda duyulması doğrulanmalıdır. [Teknik rapor](HOTFIX_V7.2_REPORT.md).
+
 ## [1.3.2] — 2026-12-03
 
 MASTER PATCH PROMPT V7.1: kaynak kod denetiminde bulunan kıble konum, senkronizasyon, alarm,

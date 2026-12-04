@@ -70,3 +70,20 @@ signing.properties
 /Balkan Cami.txt
 /api-1.json
 /api-1.yaml
+
+# Additional local credentials and build artifacts
+*.pkcs12
+*.p8
+*.ppk
+*.der
+*.crt
+*.cer
+*.sqlite
+*.sqlite3
+*.db
+**/secrets/
+**/credentials/
+*.done
+*.class
+__pycache__/
+*.pyc

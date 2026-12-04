@@ -6,7 +6,7 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Build
-import android.provider.Settings
+import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import com.balkancami.app.R
 import com.balkancami.app.core.audio.AdhanResources
@@ -61,7 +61,10 @@ object NotificationChannels {
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .build()
         val shortAdhanUri = AdhanResources.shortAdhanUri(context)
-        val systemUri = Settings.System.DEFAULT_NOTIFICATION_URI
+        // RingtoneManager resolves the phone's current notification sound to a concrete media
+        // URI. The plain Settings pointer is not resolvable for playback on every OEM, which left
+        // the two "phone sound" channels silent while the in-app preview still worked.
+        val systemUri = AdhanResources.systemNotificationUri(context)
 
         for (vibrate in listOf(true, false)) {
             createChannel(
@@ -74,6 +77,7 @@ object NotificationChannels {
                 attributes = attributes,
                 vibrate = vibrate,
                 importance = NotificationManager.IMPORTANCE_HIGH,
+                repairSystemSound = true,
             )
             createChannel(
                 context = context,
@@ -107,6 +111,7 @@ object NotificationChannels {
                 attributes = attributes,
                 vibrate = vibrate,
                 importance = NotificationManager.IMPORTANCE_DEFAULT,
+                repairSystemSound = true,
             )
             createChannel(
                 context = context,
@@ -204,21 +209,75 @@ object NotificationChannels {
         attributes: AudioAttributes,
         vibrate: Boolean,
         importance: Int,
+        repairSystemSound: Boolean = false,
     ) {
-        if (manager.getNotificationChannel(id) != null) return
-        val channel = NotificationChannel(id, context.getString(nameRes), importance).apply {
-            description = context.getString(descriptionRes)
-            setSound(soundUri, attributes)
-            enableVibration(vibrate)
-            if (vibrate) {
-                vibrationPattern = longArrayOf(0, 350, 250, 350)
+        val existing = manager.getNotificationChannel(id)
+        if (existing != null) {
+            if (repairSystemSound && ChannelSoundMigration.shouldRepair(
+                    currentSound = existing.sound?.toString(),
+                    importance = existing.importance,
+                    desiredSound = soundUri?.toString(),
+                )
+            ) {
+                // Android freezes a channel's sound once it exists, so the only way to fix a
+                // channel created with the unresolvable Settings pointer is a controlled
+                // recreate. A channel the user disabled, or whose sound the user replaced with
+                // another URI, is never touched.
+                Log.i(TAG, "Recreating notification channel $id with the phone notification sound")
+                val restoredImportance = maxOf(existing.importance, importance)
+                val restoredVibration = existing.shouldVibrate()
+                manager.deleteNotificationChannel(id)
+                manager.createNotificationChannel(
+                    buildChannel(
+                        context = context,
+                        id = id,
+                        nameRes = nameRes,
+                        descriptionRes = descriptionRes,
+                        soundUri = soundUri,
+                        attributes = attributes,
+                        vibrate = restoredVibration,
+                        importance = restoredImportance,
+                    )
+                )
             }
-            enableLights(false)
-            setShowBadge(true)
-            lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
+            return
         }
-        manager.createNotificationChannel(channel)
+        manager.createNotificationChannel(
+            buildChannel(
+                context = context,
+                id = id,
+                nameRes = nameRes,
+                descriptionRes = descriptionRes,
+                soundUri = soundUri,
+                attributes = attributes,
+                vibrate = vibrate,
+                importance = importance,
+            )
+        )
     }
+
+    private fun buildChannel(
+        context: Context,
+        id: String,
+        nameRes: Int,
+        descriptionRes: Int,
+        soundUri: Uri?,
+        attributes: AudioAttributes,
+        vibrate: Boolean,
+        importance: Int,
+    ): NotificationChannel = NotificationChannel(id, context.getString(nameRes), importance).apply {
+        description = context.getString(descriptionRes)
+        setSound(soundUri, attributes)
+        enableVibration(vibrate)
+        if (vibrate) {
+            vibrationPattern = longArrayOf(0, 350, 250, 350)
+        }
+        enableLights(false)
+        setShowBadge(true)
+        lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
+    }
+
+    private const val TAG = "NotificationChannels"
 
     fun isEnabled(context: Context, id: String): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
@@ -252,5 +311,28 @@ object NotificationChannels {
     fun mosqueChannelsExist(context: Context): Boolean {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return false
         return manager.getNotificationChannel(id(MOSQUE_POSTS, true)) != null
+    }
+}
+
+/**
+ * Decides whether a phone-sound channel has to be recreated.
+ *
+ * The check is deliberately narrow so that no user choice is overwritten:
+ * a disabled channel (importance 0) and a channel whose sound the user replaced with their own
+ * ringtone are left alone. Only our own legacy `content://settings/system/...` pointer is
+ * repaired, and only after the phone default could still be resolved to a playable URI.
+ */
+internal object ChannelSoundMigration {
+
+    /** Android's settings pointer for the default notification sound; not playable on every OEM. */
+    const val LEGACY_SETTINGS_PREFIX = "content://settings/system/"
+    private const val IMPORTANCE_DISABLED = 0
+
+    fun shouldRepair(currentSound: String?, importance: Int, desiredSound: String?): Boolean {
+        if (desiredSound.isNullOrBlank()) return false
+        if (importance == IMPORTANCE_DISABLED) return false
+        if (currentSound.isNullOrBlank()) return false
+        if (currentSound == desiredSound) return false
+        return currentSound.startsWith(LEGACY_SETTINGS_PREFIX)
     }
 }

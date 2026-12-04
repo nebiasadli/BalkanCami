@@ -517,7 +517,7 @@ class AdhanPlaybackService : Service() {
     )
 
     private fun systemSoundItem(): PlaybackItem = PlaybackItem(
-        uri = AdhanResources.systemNotificationUri(),
+        uri = AdhanResources.systemNotificationUri(this),
         subtitle = localized().getString(R.string.preview_system_sound_title),
         isFullAdhan = false,
         expectedDurationMs = 4_000L,

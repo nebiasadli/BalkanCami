@@ -1,3 +1,5 @@
+> **v1.3.3:** Telefon bildirim sesi ve ön hatırlatma için hotfix kaynakları eklendi. 124 birim testi ve Debug derlemesi önceki geliştirici raporunda başarılı olarak bildirilmiştir; bu paket hazırlanırken yeniden çalıştırılmadı. Gerçek cihaz ve eski sürüm üzerine güncelleme testi gerekli. [Hotfix raporu](docs/HOTFIX_V7.2_REPORT.md). Aşağıdaki bölüm v1.3.2 geçmiş kaydıdır.
+
 > **4 Aralık 2026 — Temizleme notu:** Aşağıdaki sonuçlar önceki kaynak teslimatının beyanıdır. Bu oturumda Gradle/npm bağımlılıkları indirilemedi; yeniden derleme/test başarısı doğrulanmadı. Güncel kapsam: [hazırlık raporu](docs/PREPARATION_REPORT.md).
 
 # Uygulama Durumu (IMPLEMENTATION STATUS)

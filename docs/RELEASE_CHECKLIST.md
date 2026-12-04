@@ -30,8 +30,8 @@ keytool -genkeypair -v -keystore release-keystore.jks \
 
 ## 3. Sürüm numaraları
 
-- [x] `app/build.gradle.kts` → `versionCode` artırıldı (şu an `7`).
-- [x] `versionName` güncellendi (şu an `1.3.2`).
+- [x] `app/build.gradle.kts` → `versionCode` artırıldı (şu an `8`).
+- [x] `versionName` güncellendi (şu an `1.3.3`).
 - [ ] [CHANGELOG.md](CHANGELOG.md) güncellendi.
 
 ## 4. Derleme ve doğrulama

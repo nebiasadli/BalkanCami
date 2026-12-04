@@ -19,9 +19,16 @@ object AdhanResources {
 
     fun fullAdhanUri(context: Context): Uri = rawUri(context, R.raw.azan2)
 
-    /** The phone's current default notification sound, used only when the user chooses it. */
-    fun systemNotificationUri(): Uri =
-        RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+    /**
+     * The phone's current default notification sound, used only when the user chooses it.
+     *
+     * The "actual" URI is the concrete media item behind the system setting. A notification
+     * channel needs a playable source: the plain Settings pointer resolves to the system setting
+     * itself and is not played by every ROM, which left the phone-sound channels silent.
+     */
+    fun systemNotificationUri(context: Context): Uri =
+        RingtoneManager.getActualDefaultRingtoneUri(context, RingtoneManager.TYPE_NOTIFICATION)
+            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             ?: Settings.System.DEFAULT_NOTIFICATION_URI
 
     fun rawUri(context: Context, resourceId: Int): Uri =
